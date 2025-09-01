@@ -26,7 +26,7 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception{
         return http.csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth->auth
-                        .requestMatchers("/login", "/register" ,"/refresh-token", "/logout").permitAll()
+                        .requestMatchers("/login", "/register" ,"/refresh-token", "/forget-password","/reset-password","/logout").permitAll()
                         .requestMatchers("/admin/**","/register").hasRole("ADMIN")
                         .requestMatchers("/sb/**").hasRole("SB")
                         .requestMatchers("/dsb/**").hasRole("DSB")

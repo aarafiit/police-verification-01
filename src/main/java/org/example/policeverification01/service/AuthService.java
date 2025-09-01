@@ -7,5 +7,5 @@ public interface AuthService {
 
     public void registerUser(RegisterRequest request);
 
-    public String login(AuthRequest request);
+    public String authenticateAndCreateJwt(AuthRequest request);
 }

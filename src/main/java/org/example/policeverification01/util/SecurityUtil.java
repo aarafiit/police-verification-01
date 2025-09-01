@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 
 import java.security.Key;
 import java.util.Date;
+import java.util.Map;
 import java.util.function.Function;
 
 @Component
@@ -27,10 +28,10 @@ public class SecurityUtil {
         return Keys.hmacShaKeyFor(secretKey.getBytes());
     }
 
-    public String generateToken(UserDetails userDetails , boolean isRefreshToken) {
+    public String generateToken(String username, Map<String, Object> claims, boolean isRefreshToken) {
         return Jwts.builder()
-                .setSubject(userDetails.getUsername())
-                .claim("roles", userDetails.getAuthorities())
+                .setSubject(username)
+                .addClaims(claims)
                 .setIssuedAt(new java.util.Date())
                 .setExpiration(new Date(System.currentTimeMillis() + (isRefreshToken ? refreshExpirationTime : expirationTime)))
                 .signWith(getKey(),SignatureAlgorithm.HS256)

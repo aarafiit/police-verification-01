@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.util.Date;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -34,7 +35,9 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
         refreshTokenRepository.findByUserIdAndExpiryDateAfter(user.getId(), Instant.now())
                 .ifPresent(refreshTokenRepository::delete);
 
-        String refreshToken = securityUtil.generateToken(userDetails,true);
+        Map<String,Object> claims = Map.of("roles",userDetails.getAuthorities());
+
+        String refreshToken = securityUtil.generateToken(userDetails.getUsername(),claims,true);
 
         RefreshTokenDto refreshTokenDto = new RefreshTokenDto();
         refreshTokenDto.setToken(refreshToken);

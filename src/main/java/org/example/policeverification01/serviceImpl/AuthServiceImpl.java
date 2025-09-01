@@ -15,6 +15,8 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Set;
 
 @Service
@@ -47,11 +49,12 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    public String login(AuthRequest request) {
+    public String authenticateAndCreateJwt(AuthRequest request) {
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.getPin(), request.getPassword())
         );
         UserDetails user = userDetailsService.loadUserByUsername(request.getPin());
-        return securityUtil.generateToken(user,false);
+        Map<String,Object> claims = Map.of("roles",user.getAuthorities());
+        return securityUtil.generateToken(user.getUsername(),claims,false);
     }
 }
